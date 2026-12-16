@@ -29,7 +29,7 @@ return {
       vim.opt.termguicolors = true
         require("catppuccin").setup({
             flavour = "mocha", 
-            transparent_background = true, 
+            transparent_background = false, 
             integrations = {
                 treesitter = true,
                 lsp_trouble = true,

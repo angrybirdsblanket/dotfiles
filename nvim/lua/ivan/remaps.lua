@@ -68,3 +68,20 @@ vim.keymap.set({ "n", "v" }, "<leader>pb", function()
     end,
   })
 end, { desc = "Push current branch to origin" })
+
+vim.keymap.set("i", "<C-BS>", "<C-w>", {silent = true, desc = "delete the previous word"})
+
+vim.keymap.set({"n", "v"}, "<A-F>", function()
+  -- Save cursor position
+  local cursor = vim.api.nvim_win_get_cursor(0)
+  
+  -- Escape to normal mode to ensure safe formatting
+  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "n", false)
+  
+  -- Call the LSP formatter 
+  vim.lsp.buf.format({ async = false })
+  
+  -- Restore cursor and resume insert mode
+  vim.api.nvim_win_set_cursor(0, cursor)
+  vim.cmd.startinsert()
+end, { silent = true, desc = "Format buffer via LSP" })

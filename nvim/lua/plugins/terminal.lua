@@ -20,7 +20,7 @@ return {
       insert_mappings = true,
       persist_size = true,
       close_on_exit = true,
-      shell = vim.o.shell,
+      shell = "zsh",
       float_opts = {
         border = "curved",
         width = math.floor(vim.o.columns * 0.8),

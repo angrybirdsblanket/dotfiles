@@ -114,10 +114,7 @@ return {
 
       require('mason-lspconfig').setup({
         ensure_installed = { 
-          "pyright", 
           "clangd", 
-          "eslint", 
-          "ts_ls",       -- added for JS/TS support
           "omnisharp", 
           "rust_analyzer" 
         },
@@ -134,16 +131,6 @@ return {
               enable_roslyn_analyzers = true,
               organize_imports_on_format = true,
               enable_import_completion = true,
-            })
-          end,
-          
-          -- Custom handler for ESLint
-          ["eslint"] = function()
-            require('lspconfig').eslint.setup({
-              cmd = { "pnpm", "eslint", "--stdin" },
-              flags = {
-                debounce_text_changes = 200,   -- throttle ESLint to 200ms after typing stops
-              },
             })
           end,
         },
